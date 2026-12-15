@@ -1,6 +1,6 @@
 const TUNNEL_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
-  "https://being-jul-gathering-cakes.trycloudflare.com/NomadKos_Project/backend/api";
+  "https://timer-marsh-statute-colon.trycloudflare.com/backend/api";
 
 export const API_BASE_URL = TUNNEL_BASE_URL.replace(/\/+$/, "");
 
