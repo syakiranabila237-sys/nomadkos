@@ -1,6 +1,6 @@
 const TUNNEL_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
-  "https://being-jul-gathering-cakes.trycloudflare.com/NomadKos_Project/backend/api";
+  "https://fed-basketball-centres-point.trycloudflare.com";
 
 export const API_BASE_URL = TUNNEL_BASE_URL.replace(/\/+$/, "");
 
@@ -132,7 +132,7 @@ export async function fetchKosts({ ownerEmail = "", fallbackToDefault = true } =
     const query = ownerEmail
       ? `?owner_email=${encodeURIComponent(ownerEmail)}`
       : "";
-    const res = await requestJson(`/kost.php${query}`);
+    const res = await requestJson(`/backend/api/kost.php${query}`);
     if (Array.isArray(res.data)) {
       if (res.data.length > 0 || !fallbackToDefault) {
         return res.data;
@@ -145,25 +145,25 @@ export async function fetchKosts({ ownerEmail = "", fallbackToDefault = true } =
 }
 
 export async function createKost(payload) {
-  return requestJson("/kost.php", {
+  return requestJson("/backend/api/kost.php", {
     method: "POST",
     body: JSON.stringify(payload)
   });
 }
 
 export async function fetchBookings() {
-  return requestJson("/booking.php");
+  return requestJson("/backend/api/booking.php");
 }
 
 export async function createBooking(payload) {
-  return requestJson("/booking.php", {
+  return requestJson("/backend/api/booking.php", {
     method: "POST",
     body: JSON.stringify(payload)
   });
 }
 
 export async function updateBookingStatus(id, status) {
-  return requestJson("/booking.php", {
+  return requestJson("/backend/api/booking.php", {
     method: "PUT",
     body: JSON.stringify({ id, status })
   });
